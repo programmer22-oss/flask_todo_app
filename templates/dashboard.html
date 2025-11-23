@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Your Tasks</h2>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-4">
+        <input type="text" name="search" placeholder="Search task..." class="form-control">
+    </div>
+    <div class="col-md-3">
+        <select name="status" class="form-select">
+            <option value="">All Status</option>
+            <option>Pending</option>
+            <option>Completed</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <select name="category" class="form-select">
+            <option value="">All Categories</option>
+            <option>Work</option>
+            <option>Personal</option>
+            <option>Study</option>
+        </select>
+    </div>
+    <div class="col-md-2">
+        <button class="btn btn-primary w-100">Filter</button>
+    </div>
+</form>
+
+<a href="/add" class="btn btn-success mb-3">➕ Add Task</a>
+
+<div class="row">
+{% for t in tasks %}
+    <div class="col-md-4">
+        <div class="card shadow-sm mb-3">
+            <div class="card-body">
+                <h5>{{ t.title }}</h5>
+                <p><b>Category:</b> {{ t.category }}</p>
+                <p><b>Due:</b> {{ t.due_date }}</p>
+                <p><b>Status:</b> {{ t.status }}</p>
+
+                <a href="/complete/{{ t.id }}" class="btn btn-warning btn-sm">Complete</a>
+                <a href="/delete/{{ t.id }}" class="btn btn-danger btn-sm">Delete</a>
+            </div>
+        </div>
+    </div>
+{% endfor %}
+</div>
+
+{% endblock %}

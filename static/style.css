@@ -1,0 +1,50 @@
+body {
+    font-family: Arial;
+    background: #f4f4f4;
+}
+
+.container {
+    width: 50%;
+    margin: auto;
+    padding-top: 20px;
+}
+
+input, button {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+}
+
+button {
+    background: #3498db;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.navbar {
+    background: #333;
+    color: white;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.navbar a {
+    color: white;
+    margin-left: 15px;
+    text-decoration: none;
+}
+
+.task-list li {
+    background: white;
+    padding: 10px;
+    margin: 5px 0;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+}
+.delete {
+    color: red;
+    text-decoration: none;
+}
